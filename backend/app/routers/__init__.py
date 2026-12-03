@@ -1,6 +1,8 @@
-"""业务路由汇总：所有模块共用一套资源路由，由领域服务完成分派。"""
-from __future__ import annotations
+"""业务路由汇总。
 
-from app.routers import resource
+谱系/交接显式路由必须排在通用资源路由之前：``/api/lineage``、``/api/handovers``
+等单段路径 otherwise 会被 ``/api/{module}`` 动态路由吞掉并按未知模块 404。
+"""
+from app.routers import lineage, resource
 
-ROUTERS = [resource]
+ROUTERS = [lineage, resource]

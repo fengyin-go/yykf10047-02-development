@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Any, Generic, TypeVar
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 T = TypeVar("T")
 
@@ -27,5 +27,10 @@ class EntryPayload(BaseModel):
 
 
 class ActionPayload(BaseModel):
+    # 谱系交接类动作（改正来源号/移位/签收等）需要结构化参数；
+    # 除标准 action/remark 外，values 或顶层额外字段都会被带给领域服务。
+    model_config = ConfigDict(extra="allow")
+
     action: str
     remark: str | None = None
+    values: dict[str, Any] = Field(default_factory=dict)

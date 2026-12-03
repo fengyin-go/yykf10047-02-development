@@ -22,6 +22,7 @@ from app.services.waste import WasteService
 from app.services.safety import SafetyService
 from app.services.reference import ReferenceService
 from app.services.review import ReviewService
+from app.services.lineage import LineageService, lineage_service
 
 SERVICES: dict[str, BaseModuleService] = {
     "project": ProjectService(),
